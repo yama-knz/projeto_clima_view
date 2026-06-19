@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ClimaView</title>
+
+    <meta name="description" content="Consulte as condições climáticas de qualquer cidade em tempo real." />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body class="theme-default">
+
+    <main class="app">
+
+        <header class="hero">
+            <h1 class="logo">🌤️ ClimaView</h1>
+            <p class="subtitle">Consulte o clima de qualquer cidade em segundos.</p>
+        </header>
+
+        <!-- SEARCH -->
+        <section class="search-card">
+
+            <form id="searchForm" class="search-container">
+                <label for="cityInput" class="sr-only">Nome da cidade</label>
+
+                <input id="cityInput" type="text" placeholder="Digite uma cidade..." autocomplete="off" required
+                    aria-label="Campo de busca de cidade" />
+
+                <div class="button-group">
+                    <button id="searchBtn" type="submit" aria-label="Buscar clima da cidade">
+                        Buscar
+                    </button>
+
+                    <button id="geoBtn" class="geo-btn" type="button" aria-label="Usar localização atual">
+                        📍 Localização
+                    </button>
+                </div>
+            </form>
+
+        </section>
+
+        <!-- FAVORITOS -->
+        <section class="favorites">
+            <h3>⭐ Favoritos</h3>
+            <div id="favoritesList"></div>
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section class="history">
+            <h3>🕘 Histórico</h3>
+            <div id="historyList"></div>
+        </section>
+
+        <!-- LOADING -->
+        <section id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Buscando clima...</p>
+        </section>
+
+        <!-- SKELETON -->
+        <section id="skeleton" class="skeleton hidden">
+            <div class="sk-header"></div>
+            <div class="sk-temp"></div>
+            <div class="sk-metrics"></div>
+        </section>
+
+        <!-- WEATHER CARD -->
+        <section id="weatherCard" class="weather-card hidden">
+
+            <div class="weather-header">
+                <div>
+                    <h2 id="cityName">--</h2>
+                    <span id="countryName">--</span>
+                </div>
+
+                <div>
+                    <div id="weatherEmoji" class="weather-icon" aria-hidden="true">☀️</div>
+
+                    <button id="favBtn" class="fav-btn" type="button" aria-label="Adicionar aos favoritos"
+                        aria-pressed="false">
+                        ⭐ Favoritar
+                    </button>
+                </div>
+            </div>
+
+            <div class="temperature">
+                <span id="temperature">--</span>
+                <small>°C</small>
+            </div>
+
+            <p id="weatherDescription">--</p>
+
+            <div class="metrics">
+                <article class="metric">
+                    <span>💧</span>
+                    <strong id="humidity">--</strong>
+                    <small>Umidade</small>
+                </article>
+
+                <article class="metric">
+                    <span>💨</span>
+                    <strong id="wind">--</strong>
+                    <small>Vento</small>
+                </article>
+
+                <article class="metric">
+                    <span>🌡️</span>
+                    <strong id="feelsLike">--</strong>
+                    <small>Sensação</small>
+                </article>
+            </div>
+
+        </section>
+
+        <!-- CHART -->
+        <section class="chart-card">
+            <canvas id="tempChart"></canvas>
+        </section>
+
+        <!-- RECOMMENDATION -->
+        <section id="recommendationCard" class="recommendation hidden">
+            <h3>👕 Recomendação</h3>
+            <p id="recommendationText">--</p>
+        </section>
+
+        <footer class="footer">
+            <small>ClimaView • Projeto de Portfólio</small>
+        </footer>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>

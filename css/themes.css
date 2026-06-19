@@ -1,0 +1,33 @@
+body.theme-sunny {
+    --bg: #fbbf24;
+    --primary: #f59e0b;
+    --text: #1f2937;
+    --muted: #374151;
+}
+
+body.theme-cloudy {
+    --bg: #94a3b8;
+    --primary: #38bdf8;
+    --text: #0f172a;
+    --muted: #1e293b;
+}
+
+body.theme-rainy {
+    --bg: #0f172a;
+    --primary: #60a5fa;
+}
+
+body.theme-storm {
+    --bg: #000000;
+    --primary: #a78bfa;
+}
+
+body.theme-night {
+    --bg: #0b1220;
+    --primary: #38bdf8;
+}
+
+/* garante consistência */
+body {
+    transition: background 0.5s ease, color 0.3s ease;
+}
